@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Anybody Variable';
+  src: url('@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Shantell Sans Variable';
+  src: url('@fontsource-variable/shantell-sans/files/shantell-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@theme {
+  --color-paper: #eeede8;
+  --font-sans: 'Anybody Variable', system-ui, sans-serif;
+}
+
+body { background: #000; -webkit-font-smoothing: antialiased; }
+svg text { font-family: var(--font-sans); font-stretch: 100%; }
+.hand { font-family: 'Shantell Sans Variable', cursive; font-weight: 500; }
+::selection { background: #000; color: #fff; outline: 1px solid #fff; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px dashed currentColor; outline-offset: 6px; }
+.thing { cursor: grab; touch-action: none; }
+
+.boil { animation: boil 0.6s steps(1) infinite; }
+@keyframes boil { 0% { filter: url(#boil1); } 33% { filter: url(#boil2); } 66% { filter: url(#boil3); } }
+
+.scrub { appearance: none; background: transparent; height: 40px; cursor: ew-resize; }
+.scrub::-webkit-slider-runnable-track { height: 3px; background: currentColor; }
+.scrub::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; margin-top: -16px; background: currentColor; border-radius: 47% 53% 62% 38% / 55% 45% 55% 45%; }
+.scrub::-moz-range-track { height: 3px; background: currentColor; }
+.scrub::-moz-range-thumb { width: 34px; height: 34px; background: currentColor; border: 0; border-radius: 50%; }
+
+@media (prefers-reduced-motion: reduce) { .boil { animation: none; } }
